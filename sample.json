@@ -1,0 +1,398 @@
+[
+	{
+		"sku": "rendang-daging",
+		"name": "Rendang Daging",
+		"desc": "beef rendang",
+		"price": 41184,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "favorite" },
+		"is_active": true
+	},
+	{
+		"sku": "ayam-panggang",
+		"name": "Ayam Panggang",
+		"desc": "baked chicken",
+		"price": 41184,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "favorite" },
+		"is_active": true
+	},
+	{
+		"sku": "ayam-pop",
+		"name": "Ayam Pop",
+		"desc": "coconut curried chicken",
+		"price": 35464,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "favorite" },
+		"is_active": true
+	},
+	{
+		"sku": "ayam-goreng",
+		"name": "Ayam Goreng",
+		"desc": "fried chicken",
+		"price": 35464,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "favorite" },
+		"is_active": true
+	},
+	{
+		"sku": "udang-gulai",
+		"name": "Udang Gulai",
+		"desc": "curried shrimp",
+		"price": 72072,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "favorite", "menu": "seafood" },
+		"is_active": true
+	},
+	{
+		"sku": "mango-sticky-rice",
+		"name": "Mango Sticky Rice",
+		"desc": "mango sticky rice",
+		"price": 35464,
+		"category": "dessert",
+		"attributes": { "menu": "favorite" },
+		"is_active": true
+	},
+	{
+		"sku": "daun-ubi-tumbuk",
+		"name": "Daun Ubi Tumbuk",
+		"desc": "curried cassava leaves",
+		"price": 35464,
+		"category": "food",
+		"attributes": {
+			"dish": "vegetable",
+			"menu": "favorite",
+			"menu": "sayur"
+		},
+		"is_active": true
+	},
+	{
+		"sku": "ayam-balado",
+		"name": "Ayam Balado",
+		"desc": "balado chicken",
+		"price": 41184,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "ayam-tutu-ruga",
+		"name": "Ayam Tutu Ruga",
+		"desc": "curried peanut chicken",
+		"price": 41184,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "udang-balado",
+		"name": "Udang Balado",
+		"desc": "balado shrimp",
+		"price": 53768,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "seafood" },
+		"is_active": true
+	},
+	{
+		"sku": "udang-tofu",
+		"name": "Udang Tofu",
+		"desc": "shrimp and tofu",
+		"price": 80080,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "seafood" },
+		"is_active": true
+	},
+	{
+		"sku": "sayur-nangka",
+		"name": "Sayur Nangka",
+		"desc": "curried jackfruit",
+		"price": 30888,
+		"category": "food",
+		"attributes": { "dish": "vegetable", "menu": "sayur" },
+		"is_active": true
+	},
+	{
+		"sku": "sayur-singkong-rebus",
+		"name": "Sayur Singkong Rebus",
+		"desc": "boiled cassava leaves",
+		"price": 30888,
+		"category": "food",
+		"attributes": { "dish": "vegetable", "menu": "sayur" },
+		"is_active": true
+	},
+	{
+		"sku": "es-teh-tawar",
+		"name": "Es Teh Tawar",
+		"desc": "unsweetened iced jasmine tea",
+		"price": 12584,
+		"category": "drink",
+		"is_active": true
+	},
+	{
+		"sku": "es-teh",
+		"name": "Es Teh",
+		"desc": "sweetened iced jasmine tea",
+		"price": 14584,
+		"category": "drink",
+		"is_active": true
+	},
+	{
+		"sku": "es-jeruk",
+		"name": "Es Jeruk",
+		"desc": "orange squash",
+		"price": 36608,
+		"category": "drink",
+		"is_active": true
+	},
+	{
+		"sku": "jeruk-panas",
+		"name": "Jeruk Panas",
+		"desc": "hot orange squash",
+		"price": 36608,
+		"category": "drink",
+		"is_active": true
+	},
+	{
+		"sku": "air-mineral",
+		"name": "Air Mineral",
+		"desc": "bottled mineral water",
+		"price": 12584,
+		"category": "drink",
+		"is_active": true
+	},
+	{
+		"sku": "passion-ice-tea",
+		"name": "Passion Ice Tea",
+		"desc": "passionfruit iced tea",
+		"price": 43472,
+		"category": "drink",
+		"is_active": true
+	},
+	{
+		"sku": "mangga-potong",
+		"name": "Mangga Potong",
+		"desc": "mango slices",
+		"price": 42328,
+		"category": "dessert",
+		"is_active": true
+	},
+	{
+		"sku": "buah-potong",
+		"name": "Buah Potong",
+		"desc": "mixed fruit",
+		"price": 42328,
+		"category": "dessert",
+		"is_active": true
+	},
+	{
+		"sku": "sunkis-potong",
+		"name": "Sunkis Potong",
+		"desc": "sliced sunkis orange",
+		"price": 38896,
+		"category": "dessert",
+		"is_active": true
+	},
+	{
+		"sku": "nasi",
+		"name": "Nasi Putih",
+		"desc": "steamed white rice with broth and sambal",
+		"price": 17160,
+		"category": "food",
+		"attributes": { "dish": "rice", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "paru-sapi",
+		"name": "Paru Sapi",
+		"desc": "beef lung",
+		"price": 43472,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "ayam-gulai",
+		"name": "Ayam Gulai",
+		"desc": "curried chicken",
+		"price": 43472,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "ayam-rendang",
+		"name": "Ayam Rendang",
+		"desc": "chicken rendang",
+		"price": 43472,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "telur-balado",
+		"name": "Telur Balado",
+		"desc": "egg balado",
+		"price": 28600,
+		"category": "food",
+		"attributes": { "dish": "side", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "ayam-pedas",
+		"name": "Ayam Pedas",
+		"desc": "spicy chicken",
+		"price": 43472,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "perkedel",
+		"name": "Perkedel",
+		"desc": "fried potato fritter with beef",
+		"price": 29744,
+		"category": "food",
+		"attributes": { "dish": "side", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "telur-dadar",
+		"name": "Telur Dadar",
+		"desc": "omelette",
+		"price": 29744,
+		"category": "food",
+		"attributes": { "dish": "side", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "keripik-kentang",
+		"name": "Keripik Kentang",
+		"desc": "potato chips",
+		"price": 16016,
+		"category": "food",
+		"attributes": { "dish": "side", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "nasi-merah",
+		"name": "Nasi Merah",
+		"desc": "steamed brown rice with broth and sambal",
+		"price": 19448,
+		"category": "food",
+		"attributes": { "dish": "rice", "menu": "utama" },
+		"is_active": true
+	},
+	{
+		"sku": "ikan-nila-dabu",
+		"name": "Ikan Nila Dabu-Dabu",
+		"desc": "dabu-dabu fish",
+		"price": 64064,
+		"category": "food",
+		"attributes": { "dish": "main", "menu": "ikan" },
+		"is_active": true
+	},
+	{
+		"sku": "sambal-hijau",
+		"name": "Sambal Hijau",
+		"desc": "jalapeno sambal",
+		"price": 22880,
+		"category": "sambal",
+		"is_active": true
+	},
+	{
+		"sku": "sambal-merah",
+		"name": "Sambal Merah",
+		"desc": "red chili sambal",
+		"price": 22880,
+		"category": "sambal",
+		"is_active": true
+	},
+	{
+		"sku": "jus-alpukat",
+		"name": "Jus Alpukat",
+		"desc": "avacado and chocolate dessert drink",
+		"price": 43472,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "jus-jambu",
+		"name": "Jus Jambu",
+		"desc": "grapefruit juice",
+		"price": 43472,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "jus-strawberry",
+		"name": "Jus Strawberry",
+		"desc": "strawberry juice",
+		"price": 45760,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "jus-sirsak",
+		"name": "Jus Sirsak",
+		"desc": "soursop juice",
+		"price": 43472,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "jus-melon",
+		"name": "Jus Melon",
+		"desc": "melon juice",
+		"price": 43472,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "jus-mangga",
+		"name": "Jus Mangga",
+		"desc": "mango juice",
+		"price": 44616,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "orange-jus",
+		"name": "Orange Jus",
+		"desc": "orange juice",
+		"price": 43472,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "jus-semangka",
+		"name": "Jus Semangka",
+		"desc": "watermelon juice",
+		"price": 43472,
+		"category": "drink",
+		"attributes": { "menu": "jus" },
+		"is_active": true
+	},
+	{
+		"sku": "lemon-tea",
+		"name": "Lemon Tea Hangat",
+		"desc": "hot lemon tea",
+		"price": 37752,
+		"category": "drink",
+		"is_active": true
+	},
+	{
+		"sku": "es-lemon-tea",
+		"name": "Es Lemon Tea",
+		"desc": "iced lemon tea",
+		"price": 37752,
+		"category": "drink",
+		"is_active": true
+	}
+]

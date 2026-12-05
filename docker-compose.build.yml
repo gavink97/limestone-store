@@ -1,0 +1,28 @@
+services:
+  catalog:
+    image: gavink97/limestone-catalog
+    build:
+      context: ./catalog
+      dockerfile: Dockerfile
+      x-bake:
+        platforms:
+          - linux/amd64
+          - linux/arm64
+  inventory:
+    image: gavink97/limestone-inventory
+    build:
+      context: ./inventory
+      dockerfile: Dockerfile
+      x-bake:
+        platforms:
+          - linux/amd64
+          - linux/arm64
+  checkout:
+    image: gavink97/limestone-checkout
+    build:
+      context: ./checkout
+      dockerfile: Dockerfile
+      x-bake:
+        platforms:
+          - linux/amd64
+          - linux/arm64

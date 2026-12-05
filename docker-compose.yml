@@ -1,0 +1,75 @@
+services:
+  catalog:
+    image: gavink97/limestone-catalog
+    build:
+      context: ./catalog
+      dockerfile: Dockerfile
+    restart: always
+    ports: ["5001:5001"]
+    expose: [5001]
+    volumes:
+      - ${PWD}/sample.json:/demo/sample.json:r
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/
+      INVENTORY_URI: http://inventory:5002
+      DEMO_MODE: 1
+      DEMO_SAMPLE_FILE: /demo/sample.json
+    networks: [internal]
+    depends_on:
+      - mongo
+      - inventory
+  inventory:
+    image: gavink97/limestone-inventory
+    build:
+      context: ./inventory
+      dockerfile: Dockerfile
+    restart: always
+    ports: ["5002:5002"]
+    expose: [5002]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/
+    networks: [internal]
+    depends_on:
+      - mongo
+  checkout:
+    image: gavink97/limestone-checkout
+    build:
+      context: ./checkout
+      dockerfile: Dockerfile
+    restart: always
+    ports: ["5003:5003"]
+    expose: [5003]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/
+      CATALOG_URI: http://catalog:5001
+      INVENTORY_URI: http://inventory:5002
+    networks: [internal]
+    depends_on:
+      - mongo
+      - inventory
+      - catalog
+  mongo:
+    image: mongo:8.3
+    restart: always
+    expose: [27017]
+    volumes:
+      - mongo_data:/data/db:rw
+    networks: [internal]
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: false
+      ME_CONFIG_BASICAUTH_USERNAME: user
+      ME_CONFIG_BASICAUTH_PASSWORD: pass
+    networks: [internal]
+    depends_on:
+      - mongo
+networks:
+  internal:
+    name: internal
+volumes:
+  mongo_data:

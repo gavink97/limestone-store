@@ -1,0 +1,615 @@
+= Limestone
+ifdef::env-github[]
+Gavin Kondrath <78187175+gavink97@users.noreply.github.com>
+v1.0, 2026-11-26
+:homepage: https://gav.ink
+endif::[]
+:toc:
+:icons: font
+
+== Catalog
+=== Permissions
+- has ownership of items collection:
+	- create items in collection
+	- remove items from collection
+	- update items from collection
+	- query items from collection
+- has ownership of stocklist collection:
+	- creates items in stocklist via notifier
+	- removes items in stocklist via notifier
+	- updates items in stocklist via notifier
+
+=== Endpoints
+==== GET /items
+Returns a list of Items.
+
+```
+[
+  {
+    "id": "6b06ee71ccb8ebba29d6a620",
+    "sku": "ayam-panggang",
+    "name": "Ayam Panggang",
+    "desc": "baked chicken",
+    "price": 41184,
+    "category": "food",
+    "attributes": {
+      "dish": "main",
+      "menu": "favorite"
+    },
+    "is_active": true,
+    "create_at": "2026-11-25T14:19:29.161Z",
+    "last_updated": "2026-11-25T14:19:29.161Z"
+  }
+]
+```
+
+==== POST /items
+Takes both a list or single Item to create
+
+```
+[
+  {
+    "sku": "jeruk-panas",
+    "name": "Jeruk Panas",
+    "desc": "hot orange squash",
+    "price": 36608,
+    "category": "drink",
+    "is_active": true
+  },
+  {
+    "sku": "es-teh",
+    "name": "Es Teh",
+    "desc": "sweetened iced jasmine tea",
+    "price": 14584,
+    "category": "drink",
+    "is_active": true
+  }
+]
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== PUT /items
+Takes both a list or single ItemUpdate
+
+```
+{
+  "sku": "ayam-goreng",
+  "item": {
+    "sku": "ayam-goreng",
+    "name": "Ayam Goreng",
+    "desc": "fried chicken",
+    "price": 35464,
+    "category": "food",
+    "attributes": {
+      "dish": "main",
+      "menu": "favorite"
+    },
+    "is_active": true
+  }
+}
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== GET /items/{SKU}
+Returns one single Item
+
+```
+{
+  "id": "6b06ee71ccb8ebba29d6a63b",
+  "sku": "perkedel",
+  "name": "Perkedel",
+  "desc": "fried potato fritter with beef",
+  "price": 29744,
+  "category": "food",
+  "attributes": {
+    "dish": "side",
+    "menu": "utama"
+  },
+  "is_active": true,
+  "create_at": "2026-11-25T14:19:29.161Z",
+  "last_updated": "2026-11-25T14:19:29.161Z"
+}
+```
+
+==== PUT /items/{SKU}
+Takes one single Item
+
+```
+{
+  "sku": "telur-balado",
+  "name": "Telur Balado",
+  "desc": "egg balado",
+  "price": 28600,
+  "category": "food",
+  "attributes": {
+    "dish": "side",
+    "menu": "utama"
+  },
+  "is_active": true
+}
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== DELETE /items/{SKU}
+returns a success message
+
+```
+{"message":"success"}
+```
+
+=== Environment Variables
+==== HOST
+
+`Default Value: 0.0.0.0`
+==== PORT
+
+`Default Value: 5001`
+==== TZ
+
+`Default Value: ""`
+==== DB_NAME
+mongodb database name
+
+`Default Value: "catalog"`
+==== COLLECTION_NAME
+mongodb collection name
+
+`Default Value: "items"`
+==== MONGODB_URI
+
+`Default Value: ""`
+==== INVENTORY_URI
+
+`Default Value: ""`
+==== INVENTORY_NOTIFIER_ENDPOINT
+
+`Default Value: "/notifier"`
+==== DEMO_MODE
+demo mode initializes the mongodb collection with the DEMO_SAMPLE_FILE. If the collection is not empty, it returns
+
+`Default Value: ""`
+==== DEMO_SAMPLE_FILE
+
+`Default Value: ""`
+
+== Inventory
+=== Permissions
+- has permission in the stocklist collection
+	- query items from stocklist
+	- updates quantity in stocklist
+	- manage the quantity_reserved via /stock/reserve, /stock/release, & /stock/commit endpoints
+
+=== Endpoints
+==== GET /stock
+Returns a list of StockItem.
+
+```
+[
+  {
+    "id": "6b094c96f0a449f6e1a9f29b",
+    "item_id": "6b094c96b2aa35746e38b14f",
+    "sku": "ayam-goreng",
+    "quantity": 0,
+    "quantity_reserved": 0,
+    "last_updated": "2026-11-27T09:25:42.254Z"
+  },
+  {
+    "id": "6b094c96f0a449f6e1a9f29c",
+    "item_id": "6b094c96b2aa35746e38b150",
+    "sku": "udang-gulai",
+    "quantity": 0,
+    "quantity_reserved": 0,
+    "last_updated": "2026-11-27T09:25:42.254Z"
+  }
+]
+```
+
+==== PUT /stock
+Updates the quantity of stockitems.
+
+```
+[
+  {
+    "sku": "ayam-goreng",
+    "quantity": 10
+  },
+  {
+    "sku": "udang-gulai",
+    "quantity": 15
+  }
+]
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== GET /stock/{SKU}
+Returns one single StockItem
+
+```
+  {
+    "id": "6b094c96f0a449f6e1a9f29c",
+    "item_id": "6b094c96b2aa35746e38b150",
+    "sku": "udang-gulai",
+    "quantity": 0,
+    "quantity_reserved": 0,
+    "last_updated": "2026-11-27T09:25:42.254Z"
+  }
+```
+
+==== PUT /stock/{SKU}
+Updates the quantity of a StockItem.
+
+```
+{
+  "quantity": 90
+}
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== POST /stock/reserve
+Reserves stock from a list of StockItem
+
+```
+[
+  {
+    "sku": "ayam-goreng",
+    "quantity_reserved": 10
+  },
+  {
+    "sku": "udang-gulai",
+    "quantity_reserved": 15
+  }
+]
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== POST /stock/reserve/{SKU}
+Reserves stock for a single StockItem
+
+```
+  {
+    "quantity_reserved": 6
+  }
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== POST /stock/release
+Releases reserved stock from a list of StockItem back to the stock quantity
+
+```
+[
+  {
+    "sku": "ayam-goreng",
+    "quantity": 10
+  },
+  {
+    "sku": "udang-gulai",
+    "quantity": 15
+  }
+]
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== POST /stock/release/{SKU}
+releases reserved stock for a single StockItem back to the stock quantity
+
+```
+  {
+    "quantity": 6
+  }
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== POST /stock/commit
+Releases reserved stock from a list of StockItem
+
+```
+[
+  {
+    "sku": "ayam-goreng",
+    "quantity": 10
+  },
+  {
+    "sku": "udang-gulai",
+    "quantity": 15
+  }
+]
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== POST /stock/commit/{SKU}
+releases reserved stock for a single StockItem
+
+```
+  {
+    "quantity": 6
+  }
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== POST /notifier
+Takes a notification type and a list of StockItem
+
+```
+{
+  "notification_type": "insert | update | delete",
+  "stocklist": [
+    {
+      "item_id": "6b094c96b2aa35746e38b14f",
+      "sku": "ayam-goreng"
+    }
+  ]
+}
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+=== Environment Variables
+==== HOST
+
+`Default Value: 0.0.0.0`
+==== PORT
+
+`Default Value: 5001`
+==== TZ
+
+`Default Value: ""`
+==== DB_NAME
+mongodb database name
+
+`Default Value: "catalog"`
+==== COLLECTION_NAME
+mongodb collection name
+
+`Default Value: "items"`
+==== MONGODB_URI
+
+`Default Value: ""`
+
+== Checkout
+=== Permissions
+- has ownership of the orders collection
+	- creates orders in collection
+	- updates orders in collection
+	- queries orders in collection
+	- update order status
+- has permission to reserve stock in stocklist via reserve, release, & commit
+- has permission to query catalog for items
+
+=== Endpoints
+==== GET /order
+Returns a list of Orders.
+
+```
+[
+  {
+    "id": "6b111268b20656bc5df2c529",
+    "items": [
+      {
+        "item_id": "6b11115cc019055aab8b69f4",
+        "sku": "rendang-daging",
+        "price": 41184,
+        "quantity": 3
+      }
+    ],
+    "total": 123552,
+    "status": "pending",
+    "create_at": "2026-12-03T06:55:36.155Z",
+    "last_updated": "2026-12-03T06:55:36.155Z"
+  },
+  {
+    "id": "6b111362b20656bc5df2c52a",
+    "items": [
+      {
+        "item_id": "6b11115cc019055aab8b69f7",
+        "sku": "ayam-goreng",
+        "price": 35464,
+        "quantity": 8
+      }
+    ],
+    "total": 283712,
+    "status": "pending",
+    "create_at": "2026-12-03T06:59:46.841Z",
+    "last_updated": "2026-12-03T06:59:46.841Z"
+  }
+]
+```
+
+==== POST /order
+creates a single Order
+
+```
+{
+  "items": [
+    {
+      "sku": "rendang-daging",
+      "price": 41184,
+      "quantity": 3
+    }
+  ]
+}
+```
+
+returns an order object
+
+```
+{
+  "id": "6b111268b20656bc5df2c529",
+  "items": [
+    {
+      "item_id": "6b11115cc019055aab8b69f4",
+      "sku": "rendang-daging",
+      "price": 41184,
+      "quantity": 3
+    }
+  ],
+  "total": 123552,
+  "status": "pending",
+  "create_at": "2026-12-03T06:55:36.155Z",
+  "last_updated": "2026-12-03T06:55:36.155Z"
+}
+```
+
+==== GET /order/{ID}
+Returns one single Order
+
+```
+{
+  "id": "6b1130b15a4002e93957b865",
+  "items": [
+    {
+      "item_id": "6b11115cc019055aab8b69f4",
+      "sku": "rendang-daging",
+      "price": 41184,
+      "quantity": 3
+    }
+  ],
+  "total": 123552,
+  "status": "paid",
+  "create_at": "2026-12-03T09:04:49.447Z",
+  "last_updated": "2026-12-03T09:05:12.606Z"
+}
+```
+
+==== PUT /order/{ID}
+Takes an array of `orderItem` & or `total`
+
+```
+{
+  "items": [
+    {
+      "sku": "rendang-daging",
+      "price": 41184,
+      "quantity": 5
+    },
+    {
+      "sku": "ayam-goreng",
+      "price": 35464,
+      "quantity": 2
+    }
+  ],
+  "total": 276848
+}
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+==== PUT /order/status/{ID}
+Takes a status: `"paid" | "cancelled" | "refunded"`
+
+```
+{
+  "status": "paid"
+}
+```
+
+returns a success message
+
+```
+{"message":"success"}
+```
+
+=== Environment Variables
+==== HOST
+
+`Default Value: 0.0.0.0`
+==== PORT
+
+`Default Value: 5001`
+==== TZ
+
+`Default Value: ""`
+==== DB_NAME
+mongodb database name
+
+`Default Value: "catalog"`
+==== COLLECTION_NAME
+mongodb collection name
+
+`Default Value: "items"`
+==== MONGODB_URI
+
+`Default Value: ""`
+==== INVENTORY_URI
+
+`Default Value: ""`
+==== INVENTORY_STOCK_ENDPOINT
+
+`Default Value: "/stock"`
+==== INVENTORY_STOCK_RESERVE_ENDPOINT
+
+`Default Value: "/stock/reserve"`
+==== INVENTORY_STOCK_RELEASE_ENDPOINT
+
+`Default Value: "/stock/release"`
+==== INVENTORY_STOCK_COMMIT_ENDPOINT
+
+`Default Value: "/stock/commit"`
+==== CATALOG_URI
+
+`Default Value: ""`
+==== CATALOG_ITEMS_ENDPOINT
+
+`Default Value: "/items"`
