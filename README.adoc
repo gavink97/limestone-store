@@ -154,37 +154,39 @@ returns a success message
 
 === Environment Variables
 ==== HOST
-
 `Default Value: 0.0.0.0`
+
 ==== PORT
-
 `Default Value: 5001`
-==== TZ
 
+==== TZ
 `Default Value: ""`
+
 ==== DB_NAME
 mongodb database name
 
 `Default Value: "catalog"`
+
 ==== COLLECTION_NAME
 mongodb collection name
 
 `Default Value: "items"`
+
 ==== MONGODB_URI
-
 `Default Value: ""`
+
 ==== INVENTORY_URI
-
 `Default Value: ""`
-==== INVENTORY_NOTIFIER_ENDPOINT
 
+==== INVENTORY_NOTIFIER_ENDPOINT
 `Default Value: "/notifier"`
+
 ==== DEMO_MODE
 demo mode initializes the mongodb collection with the DEMO_SAMPLE_FILE. If the collection is not empty, it returns
 
 `Default Value: ""`
-==== DEMO_SAMPLE_FILE
 
+==== DEMO_SAMPLE_FILE
 `Default Value: ""`
 
 == Inventory
@@ -404,24 +406,25 @@ returns a success message
 
 === Environment Variables
 ==== HOST
-
 `Default Value: 0.0.0.0`
+
 ==== PORT
-
 `Default Value: 5001`
-==== TZ
 
+==== TZ
 `Default Value: ""`
+
 ==== DB_NAME
 mongodb database name
 
 `Default Value: "catalog"`
+
 ==== COLLECTION_NAME
 mongodb collection name
 
 `Default Value: "items"`
-==== MONGODB_URI
 
+==== MONGODB_URI
 `Default Value: ""`
 
 == Checkout
@@ -573,43 +576,44 @@ returns a success message
 
 === Environment Variables
 ==== HOST
-
 `Default Value: 0.0.0.0`
+
 ==== PORT
-
 `Default Value: 5001`
-==== TZ
 
+==== TZ
 `Default Value: ""`
+
 ==== DB_NAME
 mongodb database name
 
 `Default Value: "catalog"`
+
 ==== COLLECTION_NAME
 mongodb collection name
 
 `Default Value: "items"`
+
 ==== MONGODB_URI
-
 `Default Value: ""`
+
 ==== INVENTORY_URI
-
 `Default Value: ""`
+
 ==== INVENTORY_STOCK_ENDPOINT
-
 `Default Value: "/stock"`
+
 ==== INVENTORY_STOCK_RESERVE_ENDPOINT
-
 `Default Value: "/stock/reserve"`
+
 ==== INVENTORY_STOCK_RELEASE_ENDPOINT
-
 `Default Value: "/stock/release"`
+
 ==== INVENTORY_STOCK_COMMIT_ENDPOINT
-
 `Default Value: "/stock/commit"`
+
 ==== CATALOG_URI
-
 `Default Value: ""`
-==== CATALOG_ITEMS_ENDPOINT
 
+==== CATALOG_ITEMS_ENDPOINT
 `Default Value: "/items"`
