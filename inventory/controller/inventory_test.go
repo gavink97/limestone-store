@@ -259,7 +259,7 @@ func TestHandleReserveStockBySku(t *testing.T) {
 	ss := service.NewStockService(sr)
 	sc := controller.NewStockController(ss)
 
-	body := []byte(`{"quantity_reserved":10}`)
+	body := []byte(`{"quantity":10}`)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /stock/reserve/{sku}", sc.HandleReserveStockBySku)
@@ -291,7 +291,7 @@ func TestHandleReserveStocks(t *testing.T) {
 	ss := service.NewStockService(sr)
 	sc := controller.NewStockController(ss)
 
-	body := []byte(`[{"sku":"rendang-daging","quantity_reserved":10},{"sku":"ayam-goreng","quantity_reserved":12}]`)
+	body := []byte(`[{"sku":"rendang-daging","quantity":10},{"sku":"ayam-goreng","quantity":12}]`)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /stock/reserve", sc.HandleReserveStock)

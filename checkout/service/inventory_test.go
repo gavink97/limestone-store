@@ -52,7 +52,7 @@ func TestReserveStock(t *testing.T) {
 
 	s := service.NewStockService(r)
 
-	stocklist := types.Stocklist{{SKU: "rendang-daging", QuantityReserved: new(10)}}
+	stocklist := types.Stocklist{{SKU: "rendang-daging", Quantity: new(10)}}
 
 	err := s.ReserveStock(stocklist)
 	if err != nil {
@@ -67,7 +67,7 @@ func TestReleaseStock(t *testing.T) {
 
 	s := service.NewStockService(r)
 
-	stocklist := types.Stocklist{{SKU: "rendang-daging", QuantityReserved: new(10)}}
+	stocklist := types.Stocklist{{SKU: "rendang-daging", Quantity: new(10)}}
 
 	err := s.ReleaseStock(stocklist)
 	if err != nil {
@@ -82,7 +82,7 @@ func TestCommitStock(t *testing.T) {
 
 	s := service.NewStockService(r)
 
-	stocklist := types.Stocklist{{SKU: "rendang-daging", QuantityReserved: new(10)}}
+	stocklist := types.Stocklist{{SKU: "rendang-daging", Quantity: new(10)}}
 
 	err := s.CommitStock(stocklist)
 	if err != nil {

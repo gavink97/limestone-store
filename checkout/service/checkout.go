@@ -123,8 +123,8 @@ func (s *OrderServiceImpl) CreateOrder(ctx context.Context, order types.Order) (
 		total += price * orderItem.Quantity
 
 		sl = append(sl, types.Stock{
-			SKU:              item.SKU,
-			QuantityReserved: &orderItem.Quantity,
+			SKU:      item.SKU,
+			Quantity: &orderItem.Quantity,
 		})
 	}
 
@@ -265,8 +265,8 @@ func (s *OrderServiceImpl) UpdateOrder(ctx context.Context, order types.Order) e
 		}
 
 		reserveEntry := types.Stock{
-			SKU:              d.SKU,
-			QuantityReserved: new(int(math.Abs(float64(d.Quantity)))),
+			SKU:      d.SKU,
+			Quantity: new(int(math.Abs(float64(d.Quantity)))),
 		}
 
 		releaseEntry := types.Stock{

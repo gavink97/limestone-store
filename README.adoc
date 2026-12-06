@@ -1,7 +1,7 @@
-= Limestone
+= Limestone Store
 ifdef::env-github[]
 Gavin Kondrath <78187175+gavink97@users.noreply.github.com>
-v1.0, 2026-11-26
+v1.0, 2026-12-06
 :homepage: https://gav.ink
 endif::[]
 :toc:
@@ -279,11 +279,11 @@ Reserves stock from a list of StockItem
 [
   {
     "sku": "ayam-goreng",
-    "quantity_reserved": 10
+    "quantity": 10
   },
   {
     "sku": "udang-gulai",
-    "quantity_reserved": 15
+    "quantity": 15
   }
 ]
 ```
@@ -299,7 +299,7 @@ Reserves stock for a single StockItem
 
 ```
   {
-    "quantity_reserved": 6
+    "quantity": 6
   }
 ```
 
@@ -617,3 +617,11 @@ mongodb collection name
 
 ==== CATALOG_ITEMS_ENDPOINT
 `Default Value: "/items"`
+
+== Testing
+
+This project utilizes mockgen for it's mock tests.
+
+```
+go install go.uber.org/mock/mockgen@latest
+```

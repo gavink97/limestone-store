@@ -267,8 +267,8 @@ func (h *StockControllerImpl) HandleReserveStockBySku(w http.ResponseWriter, r *
 		return
 	}
 
-	if stockItem.QuantityReserved == nil {
-		WriteError(w, errors.New("a stock quantity_reserved is required"))
+	if stockItem.Quantity == nil {
+		WriteError(w, errors.New("a stock quantity is required"))
 		return
 	}
 
@@ -318,8 +318,8 @@ func (h *StockControllerImpl) HandleReserveStock(w http.ResponseWriter, r *http.
 			return
 		}
 
-		if s.QuantityReserved == nil {
-			WriteError(w, errors.New("missing quantity_reserved from stockitem"))
+		if s.Quantity == nil {
+			WriteError(w, errors.New("missing quantity from stockitem"))
 			return
 		}
 	}

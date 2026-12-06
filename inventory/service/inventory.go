@@ -77,18 +77,18 @@ func (s *StockServiceImpl) ReserveQuantity(ctx context.Context, stocklist types.
 		}
 
 		actualStockQuantity := types.DerefInt(actualStock.Quantity)
-		quantityReserved := types.DerefInt(stock.QuantityReserved)
+		quantityRequested := types.DerefInt(stock.Quantity)
 
-		if actualStockQuantity < quantityReserved {
+		if actualStockQuantity < quantityRequested {
 			return errors.New("not enough quantity available")
 		}
 
-		available := actualStockQuantity - quantityReserved
+		available := actualStockQuantity - quantityRequested
 
 		actualStock.Quantity = &available
 		stockMap[stock.SKU] = actualStock
 
-		stocklist[i].QuantityReserved = new(quantityReserved + types.DerefInt(actualStock.QuantityReserved))
+		stocklist[i].QuantityReserved = new(quantityRequested + types.DerefInt(actualStock.QuantityReserved))
 
 		updateStocklist = append(updateStocklist, types.Stock{
 			SKU:      stock.SKU,
